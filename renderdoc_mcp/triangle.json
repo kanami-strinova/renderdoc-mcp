@@ -1,0 +1,261 @@
+{
+  "summary": {
+    "capture": "triangle_capture.rdc",
+    "api": "D3D11",
+    "frame": null,
+    "draws": 2,
+    "dispatches": 0,
+    "mesh_dispatches": 0,
+    "textures": 1,
+    "buffers": 0,
+    "degraded_replay": false,
+    "timing_supported": true
+  },
+  "actions_list": [
+    {
+      "event_id": 7,
+      "kind": "draw",
+      "name": "ID3D11DeviceContext::Draw()",
+      "marker": "",
+      "indices_or_vertices": 3,
+      "instances": 1,
+      "gpu_ms": 0.001824
+    },
+    {
+      "event_id": 9,
+      "kind": "draw",
+      "name": "ID3D11DeviceContext::Draw()",
+      "marker": "",
+      "indices_or_vertices": 3,
+      "instances": 1,
+      "gpu_ms": 0.003584
+    }
+  ],
+  "texture_list": [
+    {
+      "resource_id": "ResourceId::35",
+      "name": "2D Render Target 35",
+      "width": 256,
+      "height": 256,
+      "depth": 1,
+      "layers": 1,
+      "mips": 1,
+      "samples": 1,
+      "format": "R8G8B8A8_UNORM",
+      "bytes": 262144
+    }
+  ],
+  "diagnostics": [],
+  "events": {
+    "7": {
+      "pipeline": {
+        "event_id": 7,
+        "shaders": {
+          "vertex": "ResourceId::38",
+          "pixel": "ResourceId::39"
+        },
+        "shader_messages": [],
+        "viewport_xywh": [
+          0.0,
+          0.0,
+          256.0,
+          256.0
+        ],
+        "color_targets": {
+          "0": "ResourceId::35"
+        },
+        "depth_target": null
+      },
+      "shader": {
+        "vertex": {
+          "event_id": 7,
+          "stage": "vertex",
+          "resource_id": "ResourceId::38",
+          "entry_point": "vertex",
+          "encoding": "DXBC",
+          "debuggable": true,
+          "debug_status": "",
+          "files": [
+            "triangle.hlsl"
+          ],
+          "constant_blocks": [],
+          "kind": "source",
+          "file_index": 0,
+          "text": "\nfloat4 vertex(uint i : SV_VertexID) : SV_Position {\n    float2 xy[3] = {float2(-.75,-.75), float2(0,.75), float2(.75,-.75)};\n    return float4(xy[i], 0.5, 1);\n}\nfloat4 clipped(uint i : SV_VertexID) : SV_Position {\n    float4 pos = vertex(i);\n    pos.x += 2.0 * pos.w; // Deliberate bug: every vertex passes the right clip plane.\n    return pos;\n}\nfloat4 pixel() : SV_Target { return float4(.05,.8,.65,1); }\n"
+        },
+        "pixel": {
+          "event_id": 7,
+          "stage": "pixel",
+          "resource_id": "ResourceId::39",
+          "entry_point": "pixel",
+          "encoding": "DXBC",
+          "debuggable": true,
+          "debug_status": "",
+          "files": [
+            "triangle.hlsl"
+          ],
+          "constant_blocks": [],
+          "kind": "source",
+          "file_index": 0,
+          "text": "\nfloat4 vertex(uint i : SV_VertexID) : SV_Position {\n    float2 xy[3] = {float2(-.75,-.75), float2(0,.75), float2(.75,-.75)};\n    return float4(xy[i], 0.5, 1);\n}\nfloat4 clipped(uint i : SV_VertexID) : SV_Position {\n    float4 pos = vertex(i);\n    pos.x += 2.0 * pos.w; // Deliberate bug: every vertex passes the right clip plane.\n    return pos;\n}\nfloat4 pixel() : SV_Target { return float4(.05,.8,.65,1); }\n"
+        }
+      },
+      "mesh": {
+        "event_id": 7,
+        "instance": 0,
+        "topology": "TriangleList",
+        "index_count": 3,
+        "positions": [
+          {
+            "index": 0,
+            "clip": [
+              -0.75,
+              -0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              -0.75,
+              -0.75,
+              0.5
+            ]
+          },
+          {
+            "index": 1,
+            "clip": [
+              0.0,
+              0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              0.0,
+              0.75,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "clip": [
+              0.75,
+              -0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              0.75,
+              -0.75,
+              0.5
+            ]
+          }
+        ]
+      },
+      "preview": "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"
+    },
+    "9": {
+      "pipeline": {
+        "event_id": 9,
+        "shaders": {
+          "vertex": "ResourceId::37",
+          "pixel": "ResourceId::39"
+        },
+        "shader_messages": [],
+        "viewport_xywh": [
+          0.0,
+          0.0,
+          256.0,
+          256.0
+        ],
+        "color_targets": {
+          "0": "ResourceId::35"
+        },
+        "depth_target": null
+      },
+      "shader": {
+        "vertex": {
+          "event_id": 9,
+          "stage": "vertex",
+          "resource_id": "ResourceId::37",
+          "entry_point": "clipped",
+          "encoding": "DXBC",
+          "debuggable": true,
+          "debug_status": "",
+          "files": [
+            "triangle.hlsl"
+          ],
+          "constant_blocks": [],
+          "kind": "source",
+          "file_index": 0,
+          "text": "\nfloat4 vertex(uint i : SV_VertexID) : SV_Position {\n    float2 xy[3] = {float2(-.75,-.75), float2(0,.75), float2(.75,-.75)};\n    return float4(xy[i], 0.5, 1);\n}\nfloat4 clipped(uint i : SV_VertexID) : SV_Position {\n    float4 pos = vertex(i);\n    pos.x += 2.0 * pos.w; // Deliberate bug: every vertex passes the right clip plane.\n    return pos;\n}\nfloat4 pixel() : SV_Target { return float4(.05,.8,.65,1); }\n"
+        },
+        "pixel": {
+          "event_id": 9,
+          "stage": "pixel",
+          "resource_id": "ResourceId::39",
+          "entry_point": "pixel",
+          "encoding": "DXBC",
+          "debuggable": true,
+          "debug_status": "",
+          "files": [
+            "triangle.hlsl"
+          ],
+          "constant_blocks": [],
+          "kind": "source",
+          "file_index": 0,
+          "text": "\nfloat4 vertex(uint i : SV_VertexID) : SV_Position {\n    float2 xy[3] = {float2(-.75,-.75), float2(0,.75), float2(.75,-.75)};\n    return float4(xy[i], 0.5, 1);\n}\nfloat4 clipped(uint i : SV_VertexID) : SV_Position {\n    float4 pos = vertex(i);\n    pos.x += 2.0 * pos.w; // Deliberate bug: every vertex passes the right clip plane.\n    return pos;\n}\nfloat4 pixel() : SV_Target { return float4(.05,.8,.65,1); }\n"
+        }
+      },
+      "mesh": {
+        "event_id": 9,
+        "instance": 0,
+        "topology": "TriangleList",
+        "index_count": 3,
+        "positions": [
+          {
+            "index": 0,
+            "clip": [
+              1.25,
+              -0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              1.25,
+              -0.75,
+              0.5
+            ]
+          },
+          {
+            "index": 1,
+            "clip": [
+              2.0,
+              0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              2.0,
+              0.75,
+              0.5
+            ]
+          },
+          {
+            "index": 2,
+            "clip": [
+              2.75,
+              -0.75,
+              0.5,
+              1.0
+            ],
+            "ndc": [
+              2.75,
+              -0.75,
+              0.5
+            ]
+          }
+        ]
+      },
+      "preview": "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"
+    }
+  }
+}

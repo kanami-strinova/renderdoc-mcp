@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renderdoc-mcp"
+version = "0.1.0"
+description = "Investigate one RenderDoc capture through local MCP tools"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.20,<2", "Pillow>=10"]
+
+[project.scripts]
+renderdoc-mcp = "renderdoc_mcp.__main__:main"
+
+[tool.setuptools]
+packages = ["renderdoc_mcp"]
+
+[tool.setuptools.package-data]
+renderdoc_mcp = ["triangle.json"]
+
+[tool.ruff]
+line-length = 105
